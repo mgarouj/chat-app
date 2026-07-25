@@ -1,0 +1,28 @@
+create a chat app , user can pick a username, 
+connect via WebSocket, 
+send/receive messages live.
+
+struct of the project
+chat-app/
+├── server.js       (backend: WebSocket server)
+├── index.html
+├── app.js          (frontend: main logic)
+├── ui.js           (frontend: DOM rendering — separate module)
+└── package.json
+
+
+Server first — WebSocket server that echoes/broadcasts messages to all connected clients (you already have the code for this from earlier)
+
+Basic DOM shell — input box, send button, empty message container
+
+Wire up sending — click button → ws.send(JSON.stringify({...}))
+
+Wire up receiving — ws.on('message') → parse JSON → create DOM element → append
+
+Add username — prompt once, save to localStorage, reuse on reload
+
+Persist chat history — save messages array to localStorage after each new one, reload them on page load
+
+Split into modules — move DOM rendering functions into ui.js, import into app.js
+
+Polish — delete button per message (tests closures), timestamp formatting, basic styling with classList
